@@ -1,0 +1,16 @@
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #252238;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --purple: #6c4ab6;
+  --purple-dark: #543795;
+  --purple-soft: #f3effb;
+  --ink: #252238;
+  --muted: #777487;
+  --line: #eceaf1;
+  --green: #2f9b72;
+  --shadow: 0 16px 48px rgba(49, 36, 82, .09);
+}

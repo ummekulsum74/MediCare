@@ -1,0 +1,7 @@
+.vs/
+node_modules/
+frontend/dist/
+backend/.env
+frontend/.env
+.DS_Store
+npm-debug.log*
