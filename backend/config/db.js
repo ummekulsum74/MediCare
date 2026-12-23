@@ -4,7 +4,7 @@ const Doctor = require('../models/Doctor');
 
 const sampleDoctors = [
   {
-    name: 'Dr. Olivia Bennett',
+    name: 'Dr. Sam',
     email: 'olivia.bennett@medicare.test',
     specialization: 'Cardiology',
     qualification: 'MD, FACC',
@@ -16,7 +16,7 @@ const sampleDoctors = [
     image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=640&q=85',
   },
   {
-    name: 'Dr. Ethan Cole',
+    name: 'Dr. John',
     email: 'ethan.cole@medicare.test',
     specialization: 'Neurology',
     qualification: 'MD, FAAN',
@@ -28,7 +28,7 @@ const sampleDoctors = [
     image: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=640&q=85',
   },
   {
-    name: 'Dr. Maya Patel',
+    name: 'Dr. Maya',
     email: 'maya.patel@medicare.test',
     specialization: 'Dermatology',
     qualification: 'MD, FAAD',
@@ -40,7 +40,7 @@ const sampleDoctors = [
     image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=640&q=85',
   },
   {
-    name: 'Dr. Noah Williams',
+    name: 'Dr. Subramanyam',
     email: 'noah.williams@medicare.test',
     specialization: 'Pediatrics',
     qualification: 'MD, FAAP',
@@ -52,7 +52,7 @@ const sampleDoctors = [
     image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=640&q=85',
   },
   {
-    name: 'Dr. Sophia Chen',
+    name: 'Dr. Sophia',
     email: 'sophia.chen@medicare.test',
     specialization: 'Orthopedics',
     qualification: 'MD, FAAOS',
@@ -64,7 +64,7 @@ const sampleDoctors = [
     image: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=640&q=85',
   },
   {
-    name: 'Dr. Lucas Morgan',
+    name: 'Dr. Lucas',
     email: 'lucas.morgan@medicare.test',
     specialization: 'Psychiatry',
     qualification: 'MD, MPH',
@@ -88,6 +88,9 @@ async function seedData() {
         password: 'ChangeMe123!',
         role: 'doctor',
       });
+    } else if (user.name !== profile.name) {
+      user.name = profile.name;
+      await user.save();
     }
     await Doctor.updateOne(
       { user: user._id },

@@ -56,14 +56,12 @@ router.get('/admin/payments', authenticate, authorize('admin'), asyncHandler(asy
     .sort({ updatedAt: -1 });
   res.json({ payments: appointments });
 }));
-router.get('/payments/config', paymentController.paymentConfig);
-router.post('/payments/:id/order', authenticate, authorize('patient'), paymentController.createOrder);
-router.post('/payments/verify', authenticate, authorize('patient'), validate(z.object({
-  appointmentId: z.string().regex(/^[a-f\d]{24}$/i),
-  razorpay_order_id: z.string().min(1),
-  razorpay_payment_id: z.string().min(1),
-  razorpay_signature: z.string().min(1),
-})), paymentController.verifyPayment);
+router.post('/payments/:id/demo', authenticate, authorize('patient'), validate(z.object({
+  id: z.string().regex(/^[a-f\d]{24}$/i),
+}).strict(), 'params'), validate(z.object({
+  method: z.enum(['upi', 'card', 'netbanking']),
+  simulateFailure: z.boolean(),
+}).strict()), paymentController.processDemoPayment);
 
 router.get('/admin/doctors', authenticate, authorize('admin'), asyncHandler(async (_req, res) => {
   const doctors = await Doctor.find().populate('user', 'name email phone').sort({ createdAt: -1 });

@@ -1,12 +1,11 @@
 # MediCare — Doctor Appointment Booking
 
-A full-stack appointment booking starter built with React, Vite, Express, MongoDB/Mongoose, JWT, bcrypt, and optional Razorpay Checkout (test mode). It includes patient, doctor, and administrator workflows and a responsive purple-and-white interface.
+A full-stack appointment booking starter built with React, Vite, Express, MongoDB/Mongoose, JWT, and bcrypt. It includes patient, doctor, and administrator workflows and a responsive purple-and-white interface.
 
 ## Requirements
 
 - Node.js 20.19+ (Vite 8 requirement) and npm
 - MongoDB Community Server running locally, or a MongoDB Atlas connection string
-- Optional: Razorpay test-mode API keys for online checkout
 
 ## Project layout
 
@@ -19,9 +18,8 @@ backend/   Express REST API and Mongoose models
 
 1. Start MongoDB locally, or create a database in MongoDB Atlas.
 2. In `backend/`, copy `.env.example` to `.env`. Set `MONGODB_URI` and replace `JWT_SECRET` with a long random value. Set `CLIENT_URL` to the frontend origin if it differs from `http://localhost:5173`.
-3. Optionally add Razorpay **test** credentials as `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `backend/.env`. The secret is only read by the backend. Without both values, booking still works but checkout is disabled.
-4. In `frontend/`, copy `.env.example` to `.env` if the API is not at `http://localhost:5000/api`.
-5. From two terminals, install and start each app:
+3. In `frontend/`, copy `.env.example` to `.env` if the API is not at `http://localhost:5000/api`.
+4. From two terminals, install and start each app:
 
    ```powershell
    cd backend
@@ -60,15 +58,20 @@ The admin account is created from `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWO
 - Doctor directory and profiles, admin doctor CRUD, doctor schedule/profile updates
 - Appointment booking with date/day/time validation and a unique database slot lock to prevent duplicate active bookings
 - Patient cancellation for unpaid bookings; doctor confirmation/completion; admin appointment and patient views
-- Razorpay order creation and HMAC-SHA256 signature verification on the backend
-- Admin statistics and verified payment history; doctor appointment statistics and paid earnings
+- Patient-owned demo payment processing with UPI, card, and net banking options
+- Admin statistics and demo payment history; doctor appointment statistics and demo payment totals
 
-Appointment fees in the sample records are displayed in INR and are sent to Razorpay in paise. Razorpay test mode does not charge real money. Paid appointment cancellation/refunds are not automatic; contact the clinic for support.
+## Demo payments
+
+The payment screen is clearly labeled **DEMO PAYMENT MODE**. It offers UPI, credit/debit card, and net banking selections, but does not connect to a financial institution and does not transfer real money. No Razorpay account or API credentials are required.
+
+From a patient account, book an appointment and select **Pay now** in the Patient Dashboard. Choose a method and select **Confirm Payment**. Use **Simulate a declined payment** to view the failure flow; uncheck it to record a successful demo payment. Both results are written to the appointment in MongoDB. A paid appointment cannot be paid a second time; failed demo payments can be retried.
 
 ## Security and deployment notes
 
-- Keep `backend/.env` private. Never put the Razorpay secret or JWT signing key in a `VITE_` variable.
+- Keep `backend/.env` private and never put `JWT_SECRET` in a `VITE_` variable.
 - Use a unique high-entropy `JWT_SECRET`, HTTPS, a restrictive `CLIENT_URL`, and non-demo credentials in deployments.
 - Sample doctor login credentials and the sample admin values are intentionally convenient for local testing. Replace/disable them before exposing an instance publicly.
 - The footer email and telephone number are example contact details; update them in `frontend/src/components/SiteLayout.jsx` for your clinic.
-- The API validates request payloads and checks user roles and record ownership for protected operations. Payment confirmation only follows a valid Razorpay signature for the appointment's current order.
+- Demo payment results are for local/educational use only; they are not proof of funds received and must not be used in production.
+- The API validates payment requests, checks patient ownership, uses the appointment amount from MongoDB, and prevents duplicate paid status.
